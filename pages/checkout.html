@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - Smart Stationery</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+
+            <div class="logo">
+                <h2>Smart Stationery</h2>
+            </div>
+
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">
+                    Cart <span id="cartCount">0</span>
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Checkout -->
+    <main class="checkout-container">
+
+        <h1>Checkout</h1>
+
+        <div class="checkout-layout">
+
+            <!-- Customer Details -->
+            <section class="checkout-form">
+
+                <h2>Delivery Details</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="form-group">
+                        <label for="customerName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="Enter your full name"
+                        >
+
+                        <small id="nameError" class="error"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="mobile">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            placeholder="Enter 10-digit mobile number"
+                            maxlength="10"
+                        >
+
+                        <small id="mobileError" class="error"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="address">
+                            Delivery Address
+                        </label>
+
+                        <textarea
+                            id="address"
+                            rows="5"
+                            placeholder="House No, Street, Area, City, PIN Code"
+                        ></textarea>
+
+                        <small id="addressError" class="error"></small>
+                    </div>
+
+
+                    <!-- Payment -->
+                    <div class="payment-section">
+
+                        <h2>Payment Method</h2>
+
+                        <label class="payment-option">
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="cod"
+                                checked
+                            >
+
+                            <span>
+                                <strong>Cash on Delivery</strong>
+                                <br>
+                                Pay when your order is delivered
+                            </span>
+                        </label>
+
+
+                        <label class="payment-option disabled-payment">
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="online"
+                                disabled
+                            >
+
+                            <span>
+                                <strong>Online Payment</strong>
+                                <br>
+                                Coming soon
+                            </span>
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="place-order-btn"
+                    >
+                        Place Order
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Order Summary -->
+            <section class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div id="checkoutItems">
+                    <!-- Products will appear here -->
+                </div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery</span>
+                    <span id="delivery">₹0</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="total">₹0</span>
+                </div>
+
+                <a
+                    href="cart.html"
+                    class="back-cart"
+                >
+                    ← Back to Cart
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="../js/checkout.js"></script>
+
+</body>
+</html>
