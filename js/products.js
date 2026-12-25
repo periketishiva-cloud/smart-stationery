@@ -6,7 +6,24 @@
 // ========================================
 // PRODUCT DATA
 // ========================================
+function getProductImage(id) {
+    const images = {
+        1: "notebook.avif",
+        2: "pen.jpg",
+        3: "pencil.jpg",
+        4: "geometry.jpg",
+        5: "a4-notebook.jpg",
+        6: "drawing-book.jpg",
+        7: "office-file.jpg",
+        8: "grammar-book.jpg",
+        9: "color-pencils.jpg",
+        10: "school-bag.jpg",
+        11: "sticky-notes.jpg",
+        12: "math-book.jpg"
+    };
 
+    return images[id] || "notebook.jpg";
+}
 let products = [
 
     {
@@ -308,8 +325,12 @@ function createProductCard(product) {
     card.innerHTML = `
 
         <div class="shop-product-image">
-            ${product.icon}
-        </div>
+    <img 
+        src="../images/products/${getProductImage(product.id)}"
+        alt="${product.name}"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='${product.icon || "📦"}';"
+    >
+    </div>
 
 
         <div class="shop-product-info">
